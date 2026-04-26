@@ -1,0 +1,1 @@
+var json_RumahMegan_5 = {"type":"FeatureCollection","name":"RumahMegan_5","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"id":"1","Rumah Mega":"Rumah Megan"},"geometry":{"type":"Point","coordinates":[124.922397170831488,1.50190644348303]}}]}

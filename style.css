@@ -1,0 +1,909 @@
+/* ============================================
+   RETRO 8-BIT PIXEL ART WEBGIS STYLESHEET
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Press Start 2P', cursive;
+    scroll-behavior: smooth;
+    --color-text: #fff;
+    --color-bg-dark: #1a1a1a;
+    --color-bg-section: #0a0a0a;
+    --color-accent-green: #00FF00;
+    --color-accent-pink: #FF1493;
+    --color-accent-gold: #FFD700;
+    --color-accent-blue: #0040ff;
+}
+
+html.dark-mode {
+    --color-text: #fff;
+    --color-bg-dark: #0d0d0d;
+    --color-bg-section: #050505;
+    --color-accent-green: #00ff00;
+    --color-accent-pink: #FF1493;
+    --color-accent-gold: #FFD700;
+    --color-accent-blue: #0040ff;
+}
+
+html.light-mode {
+    --color-text: #1a1a1a;
+    --color-bg-dark: #f5f5f5;
+    --color-bg-section: #e8e8e8;
+    --color-accent-green: #00b300;
+    --color-accent-pink: #d91e63;
+    --color-accent-gold: #ff9800;
+    --color-accent-blue: #0040ff;
+}
+
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text);
+    overflow-x: hidden;
+    
+    /* Custom Cursor */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16"><text x="0" y="14" font-size="16" fill="white">⚔</text></svg>') 0 0, auto;
+    
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   DARK MODE TOGGLE BUTTON (RETRO STYLE)
+   ============================================ */
+
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-pink) 100%);
+    border: 4px solid var(--color-accent-green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 9999;
+    user-select: none;
+    box-shadow: 
+        0 0 20px var(--color-accent-green),
+        inset 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    transform: scale(1);
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 30px var(--color-accent-green),
+        0 0 40px var(--color-accent-pink),
+        inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode-toggle:active {
+    transform: scale(0.95);
+}
+
+.toggle-icon {
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+    animation: toggleBounce 0.5s ease;
+}
+
+@keyframes toggleBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+html.light-mode .dark-mode-toggle .toggle-icon::before {
+    content: "☀️";
+}
+
+
+
+/* ============================================
+   SECTION 1: HERO
+   ============================================ */
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #1E90FF 0%, #87CEEB 50%, #E0F6FF 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Scanlines Effect */
+    background-image: 
+        linear-gradient(to bottom, #1E90FF 0%, #87CEEB 50%, #E0F6FF 100%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.08),
+            rgba(0, 0, 0, 0.08) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+    transition: all 0.3s ease;
+}
+
+html.light-mode .hero {
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #fff 100%);
+    background-image: 
+        linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #fff 100%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.03),
+            rgba(0, 0, 0, 0.03) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+}
+
+.pixel-title {
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: 700;
+    color: #FF1493;
+    text-shadow: 
+        4px 4px 0 #000,
+        8px 8px 0 #FFD700,
+        12px 12px 0 rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.1em;
+    margin-bottom: 3rem;
+    
+    /* Pixel Art Effect */
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    
+    animation: pixelBounce 0.6s ease-in-out infinite;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+html.light-mode .pixel-title {
+    text-shadow: 
+        4px 4px 0 #fff,
+        8px 8px 0 #ff9800,
+        12px 12px 0 rgba(0, 0, 0, 0.2);
+}
+
+@keyframes pixelBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.scroll-indicator {
+    margin-top: 2rem;
+}
+
+.blinking-text {
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    color: #000;
+    text-shadow: 2px 2px 0 #FFD700;
+    animation: blink 0.8s infinite;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .blinking-text {
+    color: #1a1a1a;
+    text-shadow: 2px 2px 0 #ff9800;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.3; }
+}
+
+.pixel-arrow {
+    font-size: 2rem;
+    color: #000;
+    animation: arrowBounce 0.8s ease-in-out infinite;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #FFD700;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .pixel-arrow {
+    color: #1a1a1a;
+    text-shadow: 2px 2px 0 #ff9800;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+}
+
+/* ============================================
+   SECTION 2: ABOUT ME
+   ============================================ */
+
+.about {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Scanlines Effect */
+    background-image: 
+        linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.1),
+            rgba(0, 0, 0, 0.1) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+    transition: all 0.3s ease;
+}
+
+html.light-mode .about {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #dcdcdc 100%);
+    background-image: 
+        linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #dcdcdc 100%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.05) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+}
+
+.about-container {
+    max-width: 1100px;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: #00FF00;
+    text-shadow: 
+        3px 3px 0 #FF1493,
+        6px 6px 0 rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 0.15em;
+    border: 4px solid #00FF00;
+    border-radius: 0;
+    padding: 1rem;
+    background-color: rgba(0, 255, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+html.light-mode .section-title {
+    color: #00b300;
+    text-shadow: 
+        3px 3px 0 #d91e63,
+        6px 6px 0 rgba(255, 255, 255, 0.5);
+    border-color: #00b300;
+    background-color: rgba(0, 179, 0, 0.08);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+    justify-items: center;
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        justify-items: center;
+    }
+}
+
+.photo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.photo-placeholder {
+    width: 280px;
+    height: 380px;
+    border: 8px solid #00FF00;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #00FF00;
+    text-shadow: 2px 2px 0 #FF1493;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 0, 0.5),
+        inset 0 0 20px rgba(0, 255, 0, 0.2);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+html.light-mode .photo-placeholder {
+    border-color: #00b300;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    color: #00b300;
+    text-shadow: 2px 2px 0 #d91e63;
+    box-shadow: 
+        0 0 20px rgba(0, 179, 0, 0.3),
+        inset 0 0 20px rgba(0, 179, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .photo-placeholder {
+        width: 240px;
+        height: 320px;
+    }
+}
+
+.profile-info {
+    padding: 2rem;
+    border: 4px solid #00FF00;
+    background-color: rgba(0, 255, 0, 0.05);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+    transition: all 0.3s ease;
+    max-width: 500px;
+}
+
+html.light-mode .profile-info {
+    border-color: #00b300;
+    background-color: rgba(0, 179, 0, 0.08);
+    box-shadow: 0 0 20px rgba(0, 179, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .profile-info {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+}
+
+.profile-name {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: #00FF00;
+    text-shadow: 2px 2px 0 #FF1493;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .profile-name {
+    color: #00b300;
+    text-shadow: 2px 2px 0 #d91e63;
+}
+
+.profile-nim {
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    color: #FFD700;
+    text-shadow: 1px 1px 0 #FF1493;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .profile-nim {
+    color: #ff9800;
+    text-shadow: 1px 1px 0 #d91e63;
+}
+
+.typewriter-container {
+    margin-top: 2rem;
+    min-height: 4rem;
+    position: relative;
+}
+
+#typewriter-text {
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    color: #00FF00;
+    line-height: 1.6;
+    word-wrap: break-word;
+    text-shadow: 1px 1px 0 rgba(255, 211, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+html.light-mode #typewriter-text {
+    color: #00b300;
+    text-shadow: 1px 1px 0 rgba(255, 152, 0, 0.5);
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.2em;
+    background-color: #00FF00;
+    margin-left: 2px;
+    animation: typingCursor 0.6s infinite;
+    transition: background-color 0.3s ease;
+}
+
+html.light-mode .cursor {
+    background-color: #00b300;
+}
+
+@keyframes typingCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* ============================================
+   SECTION 3: MAP SECTION
+   ============================================ */
+
+.map-section {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .map-section {
+    background: linear-gradient(to bottom, #f5f5f5, #e8e8e8);
+}
+
+.map-wrapper {
+    position: relative;
+    width: 90vw;
+    height: 80vh;
+    max-width: 1400px;
+}
+
+.retro-map {
+    width: 100%;
+    height: 100%;
+    border: 12px solid;
+    border-image: linear-gradient(135deg, #00FF00 0%, #FF1493 25%, #FFD700 50%, #FF1493 75%, #00FF00 100%) 1;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 255, 0, 0.3),
+        0 0 40px rgba(0, 255, 0, 0.5),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+    background-color: #e0e0e0;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .retro-map {
+    border-image: linear-gradient(135deg, #00b300 0%, #d91e63 25%, #ff9800 50%, #d91e63 75%, #00b300 100%) 1;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 179, 0, 0.2),
+        0 0 40px rgba(0, 179, 0, 0.3),
+        0 20px 40px rgba(0, 0, 0, 0.3);
+    background-color: #ffffff;
+}
+
+/* Leaflet Map Customization */
+.leaflet-container {
+    background-color: #e0e0e0;
+    transition: background-color 0.3s ease;
+}
+
+html.light-mode .leaflet-container {
+    background-color: #ffffff;
+}
+
+.leaflet-popup-content-wrapper {
+    background-color: #1a1a2e;
+    border: 3px solid #00FF00;
+    color: #00FF00;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .leaflet-popup-content-wrapper {
+    background-color: #f5f5f5;
+    border-color: #00b300;
+    color: #00b300;
+}
+
+.leaflet-popup-content {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: #00FF00;
+    transition: color 0.3s ease;
+}
+
+html.light-mode .leaflet-popup-content {
+    color: #00b300;
+}
+
+.leaflet-popup-tip {
+    background-color: #1a1a2e;
+    border-top-color: #00FF00;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .leaflet-popup-tip {
+    background-color: #f5f5f5;
+    border-top-color: #00b300;
+}
+
+.leaflet-control-zoom {
+    border: 3px solid #00FF00 !important;
+    background-color: #1a1a2e !important;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .leaflet-control-zoom {
+    border-color: #00b300 !important;
+    background-color: #f5f5f5 !important;
+}
+
+.leaflet-control-zoom a {
+    background-color: #1a1a2e !important;
+    color: #00FF00 !important;
+    font-weight: bold;
+    border: 2px solid #00FF00 !important;
+    font-size: 1.5rem !important;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .leaflet-control-zoom a {
+    background-color: #f5f5f5 !important;
+    color: #00b300 !important;
+    border-color: #00b300 !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background-color: #00FF00 !important;
+    color: #1a1a2e !important;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .leaflet-control-zoom a:hover {
+    background-color: #00b300 !important;
+    color: #f5f5f5 !important;
+}
+
+/* ============================================
+   RPG INVENTORY GAME PANEL (OVERLAY)
+   ============================================ */
+
+.game-panel {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 320px;
+    background-color: rgba(26, 26, 46, 0.95);
+    border: 6px solid #00FF00;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 255, 0, 0.2),
+        0 0 30px rgba(0, 255, 0, 0.4);
+    padding: 1.5rem;
+    z-index: 1000;
+    max-height: 70vh;
+    overflow-y: auto;
+    
+    /* Scanlines */
+    background-image: 
+        linear-gradient(rgba(26, 26, 46, 0.95)),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.1),
+            rgba(0, 0, 0, 0.1) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+    transition: all 0.3s ease;
+}
+
+html.light-mode .game-panel {
+    background-color: rgba(245, 245, 245, 0.98);
+    border-color: #00b300;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 179, 0, 0.1),
+        0 0 30px rgba(0, 179, 0, 0.2);
+    background-image: 
+        linear-gradient(rgba(245, 245, 245, 0.98)),
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.03),
+            rgba(0, 0, 0, 0.03) 2px,
+            transparent 2px,
+            transparent 4px
+        );
+}
+
+.game-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.game-panel::-webkit-scrollbar-track {
+    background: rgba(0, 255, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+html.light-mode .game-panel::-webkit-scrollbar-track {
+    background: rgba(0, 179, 0, 0.08);
+}
+
+.game-panel::-webkit-scrollbar-thumb {
+    background: #00FF00;
+    border: 2px solid #1a1a2e;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .game-panel::-webkit-scrollbar-thumb {
+    background: #00b300;
+    border-color: #f5f5f5;
+}
+
+.panel-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid #00FF00;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .panel-section {
+    border-bottom-color: #00b300;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.panel-title {
+    font-size: 0.8rem;
+    color: #FFD700;
+    text-shadow: 1px 1px 0 #FF1493;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .panel-title {
+    color: #ff9800;
+    text-shadow: 1px 1px 0 #d91e63;
+}
+
+/* LEGEND */
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.65rem;
+    color: #00FF00;
+    transition: color 0.3s ease;
+}
+
+html.light-mode .legend-item {
+    color: #00b300;
+}
+
+.legend-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+html.light-mode .legend-icon {
+    border-color: #1a1a1a;
+    box-shadow: 0 0 8px rgba(0, 179, 0, 0.3);
+}
+
+/* WEATHER WIDGET */
+.weather-widget {
+    background-color: rgba(0, 255, 0, 0.05);
+    border: 2px solid #00FF00;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .weather-widget {
+    background-color: rgba(0, 179, 0, 0.08);
+    border-color: #00b300;
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#weather-temp {
+    font-size: 1.2rem;
+    color: #FFD700;
+    text-shadow: 1px 1px 0 #FF1493;
+    transition: all 0.3s ease;
+}
+
+html.light-mode #weather-temp {
+    color: #ff9800;
+    text-shadow: 1px 1px 0 #d91e63;
+}
+
+#weather-desc {
+    font-size: 0.7rem;
+    color: #00FF00;
+    transition: color 0.3s ease;
+}
+
+html.light-mode #weather-desc {
+    color: #00b300;
+}
+
+#weather-detail {
+    font-size: 0.65rem;
+    color: #00FF00;
+    opacity: 0.8;
+    transition: color 0.3s ease;
+}
+
+html.light-mode #weather-detail {
+    color: #00b300;
+}
+
+/* CLOCK WIDGET */
+.clock-widget {
+    background-color: rgba(0, 255, 0, 0.05);
+    border: 2px solid #00FF00;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+html.light-mode .clock-widget {
+    background-color: rgba(0, 179, 0, 0.08);
+    border-color: #00b300;
+}
+
+#digital-clock {
+    font-size: 1.8rem;
+    color: #FF1493;
+    text-shadow: 
+        2px 2px 0 #00FF00,
+        4px 4px 0 rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+}
+
+html.light-mode #digital-clock {
+    color: #d91e63;
+    text-shadow: 
+        2px 2px 0 #00b300,
+        4px 4px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .game-panel {
+        width: 280px;
+        padding: 1rem;
+        top: 1rem;
+        right: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-panel {
+        position: relative;
+        width: 100%;
+        margin-top: 2rem;
+        top: 0;
+        right: 0;
+        max-height: 50vh;
+    }
+    
+    .map-wrapper {
+        width: 95vw;
+        height: 100vh;
+    }
+    
+    .pixel-title {
+        font-size: 1.8rem;
+    }
+    
+    .blinking-text {
+        font-size: 0.8rem;
+    }
+    
+    .dark-mode-toggle {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Smooth transitions */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 255, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+html.light-mode ::-webkit-scrollbar-track {
+    background: rgba(0, 179, 0, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00FF00;
+    border: 2px solid #1a1a1a;
+    transition: all 0.3s ease;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb {
+    background: #00b300;
+    border-color: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFD700;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: #ff9800;
+}
+
+/* Text selection styling */
+::selection {
+    background-color: #00FF00;
+    color: #1a1a2e;
+    text-shadow: none;
+    transition: all 0.3s ease;
+}
+
+html.light-mode ::selection {
+    background-color: #00b300;
+    color: #f5f5f5;
+}
+
+::-moz-selection {
+    background-color: #00FF00;
+    color: #1a1a2e;
+    text-shadow: none;
+}
+
+html.light-mode ::-moz-selection {
+    background-color: #00b300;
+    color: #f5f5f5;
+}
